@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crave Craft</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#fff3e0;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+.navbar{
+background:#ff5722;
+color:white;
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:32px;
+font-weight:bold;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px white;
+}
+to{
+text-shadow:0 0 20px white,0 0 40px white;
+}
+}
+
+.menu{
+position:relative;
+}
+
+.menu button{
+padding:10px 15px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.dropdown{
+display:none;
+position:absolute;
+right:0;
+background:white;
+border-radius:8px;
+overflow:hidden;
+min-width:180px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.dropdown a{
+display:block;
+padding:12px;
+text-decoration:none;
+color:black;
+}
+
+.dropdown a:hover{
+background:#f1f1f1;
+}
+
+.menu:hover .dropdown{
+display:block;
+}
+
+/* HERO */
+
+.hero{
+height:90vh;
+
+background:
+linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600');
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+color:white;
+text-align:center;
+position:relative;
+}
+
+/* FLOATING FOOD */
+
+.food{
+position:absolute;
+font-size:50px;
+animation:float 6s linear infinite;
+}
+
+.food1{top:15%;left:10%;}
+.food2{top:20%;right:10%;}
+.food3{bottom:15%;left:15%;}
+.food4{bottom:12%;right:12%;}
+.food5{top:45%;left:5%;}
+.food6{top:50%;right:5%;}
+
+@keyframes float{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-25px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+
+.hero h1{
+font-size:70px;
+}
+
+.hero p{
+margin-top:15px;
+font-size:24px;
+}
+
+/* SEARCH */
+
+.search-box{
+background:white;
+display:flex;
+width:750px;
+max-width:90%;
+border-radius:12px;
+overflow:hidden;
+margin-top:30px;
+}
+
+.search-box input{
+flex:1;
+padding:18px;
+border:none;
+outline:none;
+font-size:18px;
+}
+
+.search-box button{
+background:#ff5722;
+color:white;
+border:none;
+padding:18px 30px;
+cursor:pointer;
+font-size:16px;
+}
+
+/* TAGS */
+
+.tags{
+margin-top:25px;
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.tags span{
+background:white;
+color:#ff5722;
+padding:10px 16px;
+border-radius:25px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.tags span:hover{
+background:#ff5722;
+color:white;
+}
+
+/* RESULTS */
+
+#results{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+padding:40px;
+}
+
+.result-card{
+background:white;
+color:black;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+
+.result-card:hover{
+transform:translateY(-8px);
+}
+
+.result-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.result-content{
+padding:18px;
+}
+
+.offer{
+color:green;
+font-weight:bold;
+margin:8px 0;
+}
+
+.rating{
+color:#ff9800;
+font-weight:bold;
+}
+
+.order-btn{
+margin-top:15px;
+width:100%;
+padding:12px;
+border:none;
+background:#ff5722;
+color:white;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+.order-btn:hover{
+background:black;
+}
+
+/* MODERN FORM */
+
+.modern-form{
+min-height:100vh;
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600');
+
+background-size:cover;
+background-position:center;
+
+padding:30px;
+}
+
+.form-box{
+
+width:420px;
+max-width:95%;
+
+background:rgba(255,255,255,0.15);
+
+backdrop-filter:blur(12px);
+
+border:1px solid rgba(255,255,255,0.2);
+
+border-radius:25px;
+
+padding:40px;
+
+color:white;
+
+box-shadow:0 8px 30px rgba(0,0,0,0.3);
+
+}
+
+.form-box h1{
+text-align:center;
+margin-bottom:10px;
+}
+
+.form-box p{
+text-align:center;
+margin-bottom:25px;
+}
+
+.form-box input,
+.form-box textarea{
+
+width:100%;
+margin:12px 0;
+padding:14px;
+
+border:none;
+border-radius:12px;
+outline:none;
+
+background:rgba(255,255,255,0.2);
+
+color:white;
+}
+
+.form-box input::placeholder,
+.form-box textarea::placeholder{
+color:#eee;
+}
+
+.form-box button{
+
+width:100%;
+padding:14px;
+margin-top:15px;
+
+border:none;
+border-radius:12px;
+
+background:#ff5722;
+color:white;
+
+font-size:16px;
+font-weight:bold;
+
+cursor:pointer;
+}
+
+.form-box button:hover{
+background:white;
+color:#ff5722;
+}
+
+.switch-text{
+text-align:center;
+margin-top:20px;
+}
+
+.switch-text a{
+color:#ffd54f;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* ORDERS SIDEBAR */
+
+.orders-sidebar{
+
+position:fixed;
+top:0;
+right:-350px;
+
+width:350px;
+height:100%;
+
+background:white;
+
+box-shadow:-5px 0 15px rgba(0,0,0,0.2);
+
+z-index:2000;
+
+transition:0.4s;
+
+overflow-y:auto;
+
+padding:20px;
+
+}
+
+.orders-sidebar.active{
+right:0;
+}
+
+.orders-header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+margin-bottom:20px;
+
+}
+
+.orders-header h2{
+color:#ff5722;
+}
+
+.close-orders{
+cursor:pointer;
+font-size:25px;
+font-weight:bold;
+}
+
+.order-card{
+
+background:#fff3e0;
+
+padding:15px;
+
+border-radius:12px;
+
+margin-bottom:15px;
+
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+
+}
+
+.order-status{
+
+font-weight:bold;
+margin-top:8px;
+
+}
+
+.success{
+color:green;
+}
+
+.failed{
+color:red;
+}
+
+.progress{
+color:#ff9800;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:42px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.logo{
+font-size:24px;
+}
+
+.food{
+font-size:35px;
+}
+
+.search-box{
+flex-direction:column;
+}
+
+.search-box button{
+width:100%;
+}
+
+.orders-sidebar{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">
+🍔 Crave Craft
+</div>
+
+<div class="menu">
+
+<button>☰ Menu</button>
+
+<div class="dropdown">
+
+<a href="#" onclick="showSection('signin')">
+Sign In
+</a>
+
+<a href="#" onclick="showSection('login')">
+Log In
+</a>
+
+<a href="#" onclick="showSection('home')">
+Home
+</a>
+
+<a href="#" onclick="toggleOrders()">
+Orders / Transactions
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="food food1">🍕</div>
+<div class="food food2">🍔</div>
+<div class="food food3">🍟</div>
+<div class="food food4">🌮</div>
+<div class="food food5">🍜</div>
+<div class="food food6">🍗</div>
+
+<h1>
+Find Your Favourite Food
+</h1>
+
+<p>
+Compare Offers Across Food Platforms
+</p>
+
+<div class="search-box">
+
+<input 
+type="text"
+id="foodInput"
+placeholder="Search Biryani, Pizza, Burger...">
+
+<button onclick="searchFood()">
+Search
+</button>
+
+</div>
+
+<div class="tags">
+
+<span onclick="quickSearch('biryani')">Biryani</span>
+<span onclick="quickSearch('pizza')">Pizza</span>
+<span onclick="quickSearch('burger')">Burger</span>
+<span onclick="quickSearch('shawarma')">Shawarma</span>
+<span onclick="quickSearch('cake')">Cake</span>
+
+</div>
+
+</section>
+
+<!-- RESULTS -->
+
+<div id="results"></div>
+
+<!-- SIGN IN -->
+
+<div class="modern-form" id="signin">
+
+<div class="form-box">
+
+<h1>🍔 Create Account</h1>
+
+<p>
+Join Crave Craft and explore amazing food offers
+</p>
+
+<input type="text" id="su_username" placeholder="👤 Username">
+
+<input type="email" id="su_email" placeholder="📧 Email">
+
+<input type="password" id="su_password" placeholder="🔒 Password">
+
+<input type="date" id="su_dob">
+
+<textarea id="su_address" placeholder="🏠 Delivery Address"></textarea>
+
+<button onclick="signUp()">
+Create Account
+</button>
+
+<div class="switch-text">
+Already have an account?
+<a href="#" onclick="showSection('login')">
+Log In
+</a>
+</div>
+
+</div>
+
+</div>
+
+<!-- LOGIN -->
+
+<div class="modern-form" id="login">
+
+<div class="form-box">
+
+<h1>🍟 Welcome Back</h1>
+
+<p>
+Login and continue your food journey
+</p>
+
+<input type="text" id="li_username" placeholder="👤 Username">
+
+<input type="password" id="li_password" placeholder="🔒 Password">
+
+<button onclick="login()">
+Log In
+</button>
+
+<div class="switch-text">
+New user?
+<a href="#" onclick="showSection('signin')">
+Create Account
+</a>
+</div>
+
+</div>
+
+</div>
+
+<!-- ORDERS SIDEBAR -->
+
+<div class="orders-sidebar" id="ordersSidebar">
+
+<div class="orders-header">
+
+<h2>🧾 Transactions</h2>
+
+<div class="close-orders"
+onclick="toggleOrders()">
+✖
+</div>
+
+</div>
+
+<div id="ordersContainer">
+
+<div class="order-card">
+
+<h3>🍕 Pizza Order</h3>
+
+<p>Platform: Swiggy</p>
+
+<p>Amount: ₹299</p>
+
+<p class="order-status success">
+✅ Success
+</p>
+
+</div>
+
+<div class="order-card">
+
+<h3>🍔 Burger Order</h3>
+
+<p>Platform: Zomato</p>
+
+<p>Amount: ₹199</p>
+
+<p class="order-status progress">
+⏳ Under Progress
+</p>
+
+</div>
+
+<div class="order-card">
+
+<h3>🍰 Cake Order</h3>
+
+<p>Platform: Uber Eats</p>
+
+<p>Amount: ₹450</p>
+
+<p class="order-status failed">
+❌ Failed
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* FOOD IMAGES */
+
+const platformFoodImages = {
+
+biryani:{
+Swiggy:"https://images.unsplash.com/photo-1701579231349-d7459c40919d?q=80&w=1200",
+Zomato:"https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=1200",
+"Uber Eats":"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=1200",
+MagicPin:"https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=1200"
+},
+
+pizza:{
+Swiggy:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200",
+Zomato:"https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200",
+"Uber Eats":"https://images.unsplash.com/photo-1594007654729-407eedc4be65?q=80&w=1200",
+MagicPin:"https://images.unsplash.com/photo-1604382355076-af4b0eb60143?q=80&w=1200"
+},
+
+burger:{
+Swiggy:"https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200",
+Zomato:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200",
+"Uber Eats":"https://images.unsplash.com/photo-1586190848861-99aa4a171e90?q=80&w=1200",
+MagicPin:"https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?q=80&w=1200"
+},
+
+cake:{
+Swiggy:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1200",
+Zomato:"https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1200",
+"Uber Eats":"https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=1200",
+MagicPin:"https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=1200"
+}
+
+};
+
+/* PLATFORMS */
+
+const platforms = [
+
+{
+platform:"Swiggy",
+offer:"50% OFF upto ₹120",
+rating:"4.5",
+time:"25 mins",
+url:"https://www.swiggy.com/search?query="
+},
+
+{
+platform:"Zomato",
+offer:"40% OFF + Free Delivery",
+rating:"4.7",
+time:"20 mins",
+url:"https://www.zomato.com/search?q="
+},
+
+{
+platform:"Uber Eats",
+offer:"Buy 1 Get 1 Free",
+rating:"4.4",
+time:"30 mins",
+url:"https://www.ubereats.com/search?q="
+},
+
+{
+platform:"MagicPin",
+offer:"60% OFF Special Deal",
+rating:"4.6",
+time:"28 mins",
+url:"https://magicpin.in/search/?q="
+}
+
+];
+
+/* SEARCH FUNCTION */
+
+function searchFood(){
+
+const value =
+document.getElementById("foodInput")
+.value.toLowerCase().trim();
+
+const availableFoods = [
+
+"biryani",
+"pizza",
+"burger",
+"shawarma",
+"cake"
+
+];
+
+const results =
+document.getElementById("results");
+
+results.innerHTML = "";
+
+if(availableFoods.includes(value)){
+
+platforms.forEach(item => {
+
+let image =
+platformFoodImages[value]?.[item.platform]
+||
+"https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200";
+
+results.innerHTML += `
+
+<div class="result-card">
+
+<img src="${image}">
+
+<div class="result-content">
+
+<h2>
+${value.toUpperCase()} on ${item.platform}
+</h2>
+
+<p class="offer">
+🔥 ${item.offer}
+</p>
+
+<p class="rating">
+⭐ ${item.rating} • 🚚 ${item.time}
+</p>
+
+<button class="order-btn"
+onclick="placeOrder('${value}','${item.platform}','${item.url + value}')">
+
+Order Now
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+else{
+
+platforms.forEach(item => {
+
+results.innerHTML += `
+
+<div class="result-card">
+
+<div class="result-content">
+
+<h2>
+${value.toUpperCase()}
+</h2>
+
+<p class="offer">
+❌ Not Available in Local Database
+</p>
+
+<p class="rating">
+Platform: ${item.platform}
+</p>
+
+<button class="order-btn"
+onclick="window.open('${item.url + value}','_blank')">
+
+Search on ${item.platform}
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+}
+
+/* ENTER SEARCH */
+
+document.getElementById("foodInput")
+.addEventListener("keypress", function(e){
+
+if(e.key === "Enter"){
+searchFood();
+}
+
+});
+
+/* QUICK SEARCH */
+
+function quickSearch(food){
+
+document.getElementById("foodInput").value = food;
+
+searchFood();
+
+}
+
+/* SHOW SECTION */
+
+function showSection(section){
+
+document.getElementById("home").style.display = "none";
+
+document.getElementById("results").style.display = "none";
+
+document.getElementById("signin").style.display = "none";
+
+document.getElementById("login").style.display = "none";
+
+document.getElementById(section).style.display = "flex";
+
+if(section === "home"){
+
+document.getElementById("home").style.display = "flex";
+
+document.getElementById("results").style.display = "grid";
+
+}
+
+}
+
+/* SIGNUP */
+
+function signUp(){
+
+const user = {
+
+username:
+document.getElementById("su_username").value,
+
+password:
+document.getElementById("su_password").value
+
+};
+
+localStorage.setItem(
+"user",
+JSON.stringify(user)
+);
+
+alert("Account Created Successfully!");
+
+showSection("login");
+
+}
+
+/* LOGIN */
+
+function login(){
+
+const username =
+document.getElementById("li_username").value;
+
+const password =
+document.getElementById("li_password").value;
+
+const storedUser =
+JSON.parse(localStorage.getItem("user"));
+
+if(
+storedUser &&
+username === storedUser.username &&
+password === storedUser.password
+){
+
+alert("Login Successful!");
+
+showSection("home");
+
+}
+
+else{
+
+alert("Invalid Credentials!");
+
+}
+
+}
+
+/* TOGGLE ORDERS */
+
+function toggleOrders(){
+
+document
+.getElementById("ordersSidebar")
+.classList.toggle("active");
+
+}
+
+/* SAVE ORDER */
+
+function saveOrder(food, platform){
+
+const statuses = [
+"success",
+"progress",
+"failed"
+];
+
+const randomStatus =
+statuses[Math.floor(Math.random()*3)];
+
+let statusText = "";
+
+if(randomStatus === "success"){
+statusText = "✅ Success";
+}
+
+if(randomStatus === "progress"){
+statusText = "⏳ Under Progress";
+}
+
+if(randomStatus === "failed"){
+statusText = "❌ Failed";
+}
+
+const orderHTML = `
+
+<div class="order-card">
+
+<h3>🍔 ${food.toUpperCase()}</h3>
+
+<p>Platform: ${platform}</p>
+
+<p>Amount: ₹${Math.floor(Math.random()*500)+100}</p>
+
+<p class="order-status ${randomStatus}">
+${statusText}
+</p>
+
+</div>
+
+`;
+
+document
+.getElementById("ordersContainer")
+.innerHTML += orderHTML;
+
+}
+
+/* PLACE ORDER */
+
+function placeOrder(food, platform, url){
+
+saveOrder(food, platform);
+
+window.open(url,'_blank');
+
+alert(food + " order added to transactions!");
+
+}
+
+</script>
+
+</body>
+</html>
